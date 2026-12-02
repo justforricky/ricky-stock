@@ -186,15 +186,15 @@ body.gated>*:not(#keygate){display:none!important}
 </div>
 <script>
 (function(){
-var KEYS = {"ca4209f0c5cbb5a9ef9b5d1c534fdfa43897cefb06580a15093e6959cdbb184d": "Ricky"};
+var KEYS = {"ca4209f0c5cbb5a9ef9b5d1c534fdfa43897cefb06580a15093e6959cdbb184d": "Ricky", "083184317190f47148ba236b40c4289d1f8a43d7e33a6c5500242b086a46a8e7": "\u5099\u7528\u9470\u5319 1", "dce4a3e3efb5eac8a4a8086631f503569c6b9c09f710df445ea7d78de3c24367": "\u5099\u7528\u9470\u5319 2", "b9ea10691e46971ed5d72bb2124270b0849c9fbf6c10206c7717bb556402707b": "\u5099\u7528\u9470\u5319 3", "384cc925a8aa55edddbda176e41351e0875b1ba4ddb9dd804da0715d304172e3": "\u5099\u7528\u9470\u5319 4", "e514a0b8bee51fc6e6276994edf22825a7f80c6582bea781452e6f673eb843b9": "\u5099\u7528\u9470\u5319 5"};
 var gate = document.getElementById('keygate');
 function lock(){ document.body.classList.add('gated'); gate.style.display = 'flex'; }
 function unlock(name){
-  try{ sessionStorage.setItem('ricky-stock-key', name); }catch(e){}
+  try{ localStorage.setItem('ricky-stock-key', name); }catch(e){}
   document.body.classList.remove('gated'); gate.style.display = 'none';
 }
 var saved = null;
-try{ saved = sessionStorage.getItem('ricky-stock-key'); }catch(e){}
+try{ saved = localStorage.getItem('ricky-stock-key'); }catch(e){}
 if(saved){ unlock(saved); return; }
 lock();
 function hex(buf){ return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, '0'); }).join(''); }
