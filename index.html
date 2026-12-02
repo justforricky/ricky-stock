@@ -430,7 +430,7 @@ function cupCard(r, label, cls){
     + '</div>'
     + targetBlock(r)
     + '<div class="meta" style="padding-bottom:12px;font-size:.83rem;color:var(--ink3)">杯沿 $' + fmt(r.rim) + '・' + rimNote + '</div>'
-    + '<img class="chart" src="(CHART_DATA[esc(r.ticker)]||'')" alt="' + esc(r.ticker) + ' 近一年日 K 線圖" loading="lazy" />'
+    + '<img class="chart" src="' + (CHART_DATA[esc(r.ticker)]||'') + '" alt="' + esc(r.ticker) + ' 近一年日 K 線圖" loading="lazy" />'
     + '</article>';
 }
 function trendCard(r){
@@ -447,7 +447,7 @@ function trendCard(r){
     + '</div>'
     + targetBlock(r)
     + '<div class="meta" style="padding-bottom:12px;font-size:.83rem;color:var(--ink3)">現價高於 EMA50 ' + pctPlain(r.above_ema50_pct) + '</div>'
-    + '<img class="chart" src="(CHART_DATA[esc(r.ticker)]||'')" alt="' + esc(r.ticker) + ' 近一年日 K 線圖" loading="lazy" />'
+    + '<img class="chart" src="' + (CHART_DATA[esc(r.ticker)]||'') + '" alt="' + esc(r.ticker) + ' 近一年日 K 線圖" loading="lazy" />'
     + '</article>';
 }
 
