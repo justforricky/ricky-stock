@@ -162,7 +162,57 @@
   }
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 </style>
+<style>
+body.gated>*:not(#keygate){display:none!important}
+#keygate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#0f172a;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+#keygate .card{background:#fff;border-radius:16px;padding:32px 28px;width:min(92vw,360px);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#keygate h1{font-size:1.25rem;margin:0 0 6px;color:#0f172a}
+#keygate p{font-size:.9rem;color:#64748b;margin:0 0 18px}
+#keygate input{width:100%;box-sizing:border-box;padding:11px 12px;font-size:1rem;border:1px solid #cbd5e1;border-radius:10px;text-align:center;letter-spacing:.08em;margin-bottom:12px}
+#keygate button{width:100%;padding:11px;border:0;border-radius:10px;background:#0f172a;color:#fff;font-size:1rem;cursor:pointer}
+#keygate .err{color:#dc2626;font-size:.85rem;min-height:1.2em;margin-top:10px}
+#keygate .hint{font-size:.78rem;color:#94a3b8;margin-top:14px}
+</style>
 </head>
+<div id="keygate" style="display:none">
+<div class="card">
+<h1>瑞奇策略選股</h1>
+<p>這是私人頁面，請輸入你的專屬鑰匙</p>
+<input id="keyinput" type="password" placeholder="輸入鑰匙" autocomplete="off" autocapitalize="off" spellcheck="false">
+<button id="keybtn" type="button">進入</button>
+<div class="err" id="keyerr"></div>
+<div class="hint">鑰匙遺失請找 Ricky 重新產生</div>
+</div>
+</div>
+<script>
+(function(){
+var KEYS = {"ca4209f0c5cbb5a9ef9b5d1c534fdfa43897cefb06580a15093e6959cdbb184d": "Ricky"};
+var gate = document.getElementById('keygate');
+function lock(){ document.body.classList.add('gated'); gate.style.display = 'flex'; }
+function unlock(name){
+  try{ sessionStorage.setItem('ricky-stock-key', name); }catch(e){}
+  document.body.classList.remove('gated'); gate.style.display = 'none';
+}
+var saved = null;
+try{ saved = sessionStorage.getItem('ricky-stock-key'); }catch(e){}
+if(saved){ unlock(saved); return; }
+lock();
+function hex(buf){ return Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2, '0'); }).join(''); }
+function tryKey(){
+  var v = document.getElementById('keyinput').value.trim();
+  var err = document.getElementById('keyerr');
+  if(!v){ err.textContent = '請先輸入鑰匙'; return; }
+  if(!window.crypto || !crypto.subtle){ err.textContent = '請用 https 開啟本頁'; return; }
+  crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function(d){
+    var h = hex(d);
+    if(KEYS[h]){ unlock(KEYS[h]); }
+    else { err.textContent = '鑰匙不正確，請再試一次'; }
+  });
+}
+document.getElementById('keybtn').addEventListener('click', tryKey);
+document.getElementById('keyinput').addEventListener('keydown', function(e){ if(e.key === 'Enter') tryKey(); });
+})();
+</script>
 <body>
 <div class="wrap">
 
